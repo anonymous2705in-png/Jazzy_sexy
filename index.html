@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jazzy's Video Call Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #8a2be2 0%, #ff3399 100%);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: #ff4d94;
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ff4d94;
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: #ff4d94;
+        }
+
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ff3399" fill-opacity="0.1" d="M0,128L48,128C96,128,192,128,288,106.7C384,85,480,43,576,53.3C672,64,768,128,864,138.7C960,149,1056,107,1152,101.3C1248,96,1344,128,1392,144L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .profile {
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .profile h1 {
+            font-size: 48px;
+            margin: 20px 0 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile .age {
+            font-size: 22px;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .tagline {
+            font-size: 22px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #f8f8f8;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ff4d94;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 148, 0.4);
+        }
+
+        .btn:hover {
+            background: #ff2d84;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 148, 0.6);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            padding-top: 20px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ff4d94;
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .gallery {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .photos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .photo:hover {
+            transform: scale(1.05);
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .photo:hover img {
+            transform: scale(1.1);
+        }
+
+        .photo:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .photo:hover:after {
+            opacity: 1;
+        }
+
+        .pricing {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .pricing-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .price-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px 30px;
+            width: 300px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .price-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .price {
+            font-size: 42px;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .price span {
+            font-size: 16px;
+            color: #f8f8f8;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .price-card ul li {
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .price-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .btn-telegram {
+            background: #0088cc;
+        }
+
+        .btn-telegram:hover {
+            background: #0077b5;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-icons {
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 24px;
+            margin: 0 15px;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ff4d94;
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .header-content {
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 140px 0 80px;
+            }
+            
+            .profile h1 {
+                font-size: 36px;
+            }
+            
+            .tagline {
+                font-size: 18px;
+            }
+            
+            .pricing-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .price-card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-video"></i>
+                JazzyVideo
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="https://telegram.me/Jazzy_sexy" target="_blank">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="profile">
+                <img src="https://raw.githubusercontent.com/anonymous2705in-png/Jazzy_sexy/refs/heads/main/IMG_20250909_190600_175.jpg" alt="Jazzy" class="profile-img">
+                <h1>Jazzy</h1>
+                <div class="age">21 Years Old</div>
+                <p class="tagline">Professional video call service with a personal touch. Let's connect and have fun together!</p>
+                <a href="https://telegram.me/Jazzy_sexy" class="btn" target="_blank">Book a Video Call</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">My Gallery</h2>
+            <div class="photos">
+                <div class="photo">
+                    <img src="https://raw.githubusercontent.com/anonymous2705in-png/Jazzy_sexy/refs/heads/main/IMG_20250909_190616_828.jpg" alt="Jazzy 1">
+                </div>
+                <div class="photo">
+                    <img src="https://raw.githubusercontent.com/anonymous2705in-png/Jazzy_sexy/refs/heads/main/IMG_20250909_190622_818.jpg" alt="Jazzy 2">
+                </div>
+                <div class="photo">
+                    <img src="https://raw.githubusercontent.com/anonymous2705in-png/Jazzy_sexy/refs/heads/main/IMG_20250909_190605_130.jpg" alt="Jazzy 3">
+                </div>
+                <div class="photo">
+                    <img src="https://raw.githubusercontent.com/anonymous2705in-png/Jazzy_sexy/refs/heads/main/IMG_20250909_190602_996.jpg" alt="Jazzy 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Pricing Plans</h2>
+            <div class="pricing-cards">
+                <div class="price-card">
+                    <h3>Basic</h3>
+                    <div class="price">$1 <span>/ 15 mins</span></div>
+                    <ul>
+                        <li>One-on-one video call</li>
+                        <li>Call+Sex Chate</li>
+                        <li>100% Safe and Secure</li>
+                        <li>By Jazzy_sexy</li>
+                    </ul>
+                    <a href="https://telegram.me/Jazzy_sexy" class="btn btn-telegram" target="_blank">Select Plan</a>
+                </div>
+                <div class="price-card">
+                    <h3>Premium</h3>
+                    <div class="price">$2.40 <span>/ 35 mins</span></div>
+                    <ul>
+                        <li>Extended video session</li>
+                        <li>Call+Sex Chate</li>
+                        <li>100% Safe and Secure</li>
+                        <li>by Jazzy_sexy</li>
+                    </ul>
+                    <a href="https://telegram.me/Jazzy_sexy" class="btn btn-telegram" target="_blank">Select Plan</a>
+                </div>
+                <div class="price-card">
+                    <h3>Deluxe</h3>
+                    <div class="price">$4.1 <span>/ 120 mins</span></div>
+                    <ul>
+                        <li>Extended video session</li>
+                        <li>Call+Conversation,Multiple activities</li>
+                        <li>100% Safe and Secure</li>
+                        <li>Jazzy_sexy</li>
+                    </ul>
+                    <a href="https://telegram.me/Jazzy_sexy" class="btn btn-telegram" target="_blank">Select Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="https://telegram.me/Jazzy_sexy" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-snapchat"></i></a>
+            </div>
+            <p>&copy; 2025 Jazzy's Video Call Service. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Gallery hover effect
+        const photos = document.querySelectorAll('.photo');
+        photos.forEach(photo => {
+            photo.addEventListener('mouseenter', () => {
+                photo.style.transform = 'scale(1.05)';
+            });
+            
+            photo.addEventListener('mouseleave', () => {
+                photo.style.transform = 'scale(1)';
+            });
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(0, 0, 0, 0.9)';
+            } else {
+                header.style.background = 'rgba(0, 0, 0, 0.7)';
+            }
+        });
+    </script>
+</body>
+</html>
